@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Car Parking</string>
+    <string name="widget_description">Guarda dónde aparcaste y abre la ruta a pie hasta el coche</string>
+</resources>

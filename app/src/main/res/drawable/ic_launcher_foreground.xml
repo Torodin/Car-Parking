@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Chincheta de mapa con una P de parking. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M54,30 C44.1,30 36,38.1 36,48 C36,61 54,78 54,78 C54,78 72,61 72,48 C72,38.1 63.9,30 54,30 Z
+            M48,39 L55,39 C58.9,39 62,42 62,45.5 C62,49 58.9,52 55,52 L52,52 L52,58 L48,58 Z
+            M52,42.5 L52,48.5 L55,48.5 C56.7,48.5 58,47.2 58,45.5 C58,43.8 56.7,42.5 55,42.5 Z" />
+</vector>
