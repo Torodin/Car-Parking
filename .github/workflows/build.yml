@@ -25,11 +25,18 @@ jobs:
         env:
           SIGNING_KEYSTORE_B64: ${{ secrets.SIGNING_KEYSTORE_B64 }}
         run: |
-          if [ -n "$SIGNING_KEYSTORE_B64" ]; then
-            mkdir -p keystore
-            echo "$SIGNING_KEYSTORE_B64" | base64 -d > keystore/debug.keystore
-          else
+          if [ -z "$SIGNING_KEYSTORE_B64" ]; then
             echo "::warning::Sin SIGNING_KEYSTORE_B64: se firma con una clave temporal"
+            exit 0
+          fi
+          mkdir -p keystore
+          # Acepta base64 con saltos de línea o con cabeceras -----BEGIN/END----- (certutil de Windows).
+          printf '%s' "$SIGNING_KEYSTORE_B64" | tr -d '\r' | grep -v '^-----' | base64 -d -i > keystore/debug.keystore || true
+          if keytool -list -keystore keystore/debug.keystore -storepass android -alias androiddebugkey >/dev/null 2>&1; then
+            echo "Clave de firma fija cargada"
+          else
+            echo "::warning::SIGNING_KEYSTORE_B64 no es un keystore válido con contraseña 'android' y alias 'androiddebugkey': se firma con una clave temporal"
+            rm -f keystore/debug.keystore
           fi
 
       - name: Compilar APK
