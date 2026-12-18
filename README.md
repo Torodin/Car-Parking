@@ -8,7 +8,7 @@ App Android con widget para guardar dónde has aparcado el coche y volver andand
 
 ## Compilar
 
-Cada push a `main` lanza GitHub Actions y deja el APK en *Actions → Build APK → Artifacts → car-parker*.
+Cada push a `main` lanza GitHub Actions y publica el APK como release en *Releases* (la última está en `releases/latest`). También queda en *Actions → Build APK → Artifacts → car-parking*.
 También se puede lanzar a mano con *Run workflow*.
 
 En local: `./gradlew assembleRelease` (necesita el Android SDK).
